@@ -1,8 +1,14 @@
 def call(String project, String ImageTag, String hubUser){
-    
-    sh """   
-     trivy image ${hubUser}/${project}:latest > scan.txt
-     cat scan.txt
+
+    sh """
+        export TMPDIR=/var/tmp/trivy-tmp
+
+        trivy --config /dev/null image \
+        --ignorefile /dev/null \
+        --scanners vuln \
+        ${hubUser}/${project}:${ImageTag} > scan.txt
+
+        cat scan.txt
     """
 }
 
