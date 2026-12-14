@@ -1,14 +1,22 @@
+
 def call(String project, String ImageTag, String hubUser){
     withCredentials([usernamePassword(
             credentialsId: "docker",
             usernameVariable: "USER",
             passwordVariable: "PASS"
     )]) {
-        sh "docker login -u '$USER' -p '$PASS'"
+        sh '''
+            echo "$PASS" | docker login -u "$USER" --password-stdin
+        '''
     }
-    //sh "docker image push ${hubUser}/${project}:${ImageTag}"
-    sh "docker image push ${hubUser}/${project}:latest"   
+
+    // Push Docker image
+    sh "docker image push ${hubUser}/${project}:${ImageTag}"
+
+    // Push latest tag only if it exists
+    // sh "docker image push ${hubUser}/${project}:latest"
 }
+
 
 
 // def call(String aws_account_id, String region, String ecr_repoName){
