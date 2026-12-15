@@ -1,8 +1,8 @@
 def call(String project, String ImageTag, String hubUser){
     
     sh """
-     docker rmi ${hubUser}/${project}:latest
-    """
+    docker rmi ${DockerHubUser}/${ImageName}:${ImageTag} || true
+"""
 }
 
 // def call(String aws_account_id, String region, String ecr_repoName){
