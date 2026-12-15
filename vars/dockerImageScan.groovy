@@ -1,15 +1,9 @@
 def call(String project, String ImageTag, String hubUser){
 
     sh """
-        export TMPDIR=/var/tmp/trivy-tmp
-
-        trivy --config /dev/null image \
-        --ignorefile /dev/null \
-        --scanners vuln \
-        ${hubUser}/${project}:${ImageTag} > scan.txt
-
-        cat scan.txt
-    """
+    export TMPDIR=/var/tmp/trivy-tmp
+    trivy --config /dev/null --ignorefile /dev/null image --scanners vuln ${DockerHubUser}/${ImageName}:${ImageTag}
+"""
 }
 
 // def call(String aws_account_id, String region, String ecr_repoName){
